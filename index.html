@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rentosertib Phase III Tracker — First AI-Designed Drug for IPF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a2e;--ink-secondary:#3d3d5c;--ink-muted:#6e6e8a;
+  --bg:#faf9f7;--bg-card:#ffffff;--bg-warm:#f5f3ef;--bg-accent:#f0ede8;
+  --accent:#c0392b;--accent-soft:rgba(192,57,43,0.08);--accent-mid:rgba(192,57,43,0.15);
+  --tnik:#2980b9;--tnik-soft:rgba(41,128,185,0.08);
+  --success:#27ae60;--success-soft:rgba(39,174,96,0.08);
+  --gold:#d4a017;--gold-soft:rgba(212,160,23,0.08);
+  --purple:#8e44ad;--purple-soft:rgba(142,68,173,0.08);
+  --border:#e8e5df;--border-strong:#d4d0c8;
+  --radius:6px;--shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg:0 4px 16px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.04);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.25}
+code,.mono{font-family:'JetBrains Mono',monospace;font-size:0.85em}
+
+/* Header */
+.site-header{
+  background:var(--bg-card);border-bottom:1px solid var(--border);
+  padding:2rem 2rem 1.5rem;text-align:center;position:relative;overflow:hidden
+}
+.site-header::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--tnik),var(--success))
+}
+.header-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--accent-soft);color:var(--accent);
+  padding:0.3rem 0.9rem;border-radius:20px;font-size:0.78rem;
+  font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:1rem
+}
+.header-badge .pulse{
+  width:8px;height:8px;background:var(--accent);border-radius:50%;
+  animation:pulse 2s ease-in-out infinite
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.site-header h1{font-size:2.4rem;margin-bottom:0.4rem;letter-spacing:-0.01em}
+.site-header h1 em{font-style:italic;color:var(--accent)}
+.site-header .subtitle{color:var(--ink-muted);font-size:1rem;max-width:680px;margin:0 auto}
+.header-stats{
+  display:flex;justify-content:center;gap:2rem;margin-top:1.2rem;flex-wrap:wrap
+}
+.header-stat{text-align:center}
+.header-stat .val{font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--ink)}
+.header-stat .label{font-size:0.72rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.06em}
+
+/* Nav */
+.tab-nav{
+  display:flex;gap:0;overflow-x:auto;background:var(--bg-card);
+  border-bottom:1px solid var(--border);padding:0 1rem;
+  position:sticky;top:0;z-index:100
+}
+.tab-btn{
+  padding:0.85rem 1.1rem;font-size:0.82rem;font-weight:500;
+  color:var(--ink-muted);background:none;border:none;cursor:pointer;
+  white-space:nowrap;border-bottom:2px solid transparent;
+  transition:all 0.2s;font-family:'Outfit',sans-serif
+}
+.tab-btn:hover{color:var(--ink);background:var(--bg-warm)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Content */
+.tab-panel{display:none;padding:2rem;max-width:1200px;margin:0 auto}
+.tab-panel.active{display:block}
+.section-title{font-size:1.7rem;margin-bottom:0.3rem;color:var(--ink)}
+.section-subtitle{color:var(--ink-muted);font-size:0.95rem;margin-bottom:1.8rem;max-width:720px}
+
+/* Cards */
+.card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow);transition:box-shadow 0.2s
+}
+.card:hover{box-shadow:var(--shadow-lg)}
+.card-header{display:flex;align-items:center;gap:0.7rem;margin-bottom:0.8rem}
+.card-icon{
+  width:36px;height:36px;border-radius:var(--radius);display:flex;
+  align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0
+}
+.card-title{font-family:'Instrument Serif',serif;font-size:1.15rem}
+.card-body{color:var(--ink-secondary);font-size:0.9rem;line-height:1.7}
+.card-body p+p{margin-top:0.6rem}
+
+/* Grid */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+
+/* Tags */
+.tag{
+  display:inline-flex;align-items:center;gap:0.3rem;
+  padding:0.2rem 0.6rem;border-radius:12px;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.02em
+}
+.tag-red{background:var(--accent-soft);color:var(--accent)}
+.tag-blue{background:var(--tnik-soft);color:var(--tnik)}
+.tag-green{background:var(--success-soft);color:var(--success)}
+.tag-gold{background:var(--gold-soft);color:var(--gold)}
+.tag-purple{background:var(--purple-soft);color:var(--purple)}
+
+/* Metric bar */
+.metric-bar{margin-bottom:0.8rem}
+.metric-bar .label{display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.3rem}
+.metric-bar .bar{height:6px;background:var(--bg-accent);border-radius:3px;overflow:hidden}
+.metric-bar .fill{height:100%;border-radius:3px;transition:width 0.8s ease}
+
+/* Timeline */
+.timeline{position:relative;padding-left:2rem;margin:1.5rem 0}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:1.5rem;padding-left:1rem}
+.timeline-item::before{
+  content:'';position:absolute;left:-2rem;top:0.35rem;
+  width:16px;height:16px;border-radius:50%;border:2px solid var(--border);background:var(--bg-card)
+}
+.timeline-item.done::before{background:var(--success);border-color:var(--success)}
+.timeline-item.active::before{background:var(--accent);border-color:var(--accent);animation:pulse 2s infinite}
+.timeline-item.future::before{background:var(--bg-warm);border-color:var(--border-strong)}
+.timeline-date{font-size:0.75rem;color:var(--ink-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.04em}
+.timeline-title{font-family:'Instrument Serif',serif;font-size:1.05rem;margin:0.15rem 0}
+.timeline-desc{font-size:0.85rem;color:var(--ink-secondary)}
+
+/* Table */
+.data-table{width:100%;border-collapse:collapse;font-size:0.85rem;margin:1rem 0}
+.data-table th{
+  text-align:left;padding:0.7rem 0.8rem;border-bottom:2px solid var(--border-strong);
+  font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted)
+}
+.data-table td{padding:0.65rem 0.8rem;border-bottom:1px solid var(--border)}
+.data-table tr:hover td{background:var(--bg-warm)}
+.data-table .highlight{font-weight:600;color:var(--accent)}
+
+/* SVG Diagrams */
+.diagram-container{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;margin:1.5rem 0;overflow-x:auto
+}
+.diagram-container svg{display:block;margin:0 auto}
+.diagram-caption{
+  text-align:center;font-size:0.78rem;color:var(--ink-muted);
+  margin-top:0.8rem;font-style:italic
+}
+
+/* Chart container */
+.chart-wrap{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.2rem;margin:1rem 0
+}
+.chart-wrap h4{font-size:0.95rem;margin-bottom:0.8rem;text-align:center}
+.chart-wrap canvas{max-height:340px}
+
+/* Estimator */
+.estimator-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+.slider-group{margin-bottom:1rem}
+.slider-group label{display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.3rem}
+.slider-group input[type=range]{
+  width:100%;height:4px;-webkit-appearance:none;background:var(--border);
+  border-radius:2px;outline:none
+}
+.slider-group input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--accent);cursor:pointer;border:2px solid var(--bg-card);
+  box-shadow:0 1px 3px rgba(0,0,0,0.2)
+}
+.preset-btns{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.preset-btn{
+  padding:0.35rem 0.8rem;border:1px solid var(--border);border-radius:20px;
+  font-size:0.75rem;cursor:pointer;background:var(--bg-card);color:var(--ink-secondary);
+  font-family:'Outfit',sans-serif;transition:all 0.2s
+}
+.preset-btn:hover,.preset-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
+
+/* Callout */
+.callout{
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0;
+  margin:1rem 0;font-size:0.9rem
+}
+.callout.blue{border-left-color:var(--tnik);background:var(--tnik-soft)}
+.callout.green{border-left-color:var(--success);background:var(--success-soft)}
+
+/* Footer */
+.site-footer{
+  text-align:center;padding:2rem;color:var(--ink-muted);font-size:0.78rem;
+  border-top:1px solid var(--border);margin-top:2rem
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .site-header h1{font-size:1.7rem}
+  .header-stats{gap:1rem}
+  .tab-nav{padding:0 0.5rem}
+  .tab-btn{padding:0.7rem 0.8rem;font-size:0.75rem}
+  .tab-panel{padding:1rem}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .estimator-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-badge"><span class="pulse"></span> Approaching Pivotal Trials</div>
+  <h1>Rentosertib <em>Phase III</em> Tracker</h1>
+  <p class="subtitle">The first drug whose target and compound were both discovered by generative AI — now heading toward pivotal Phase III trials for idiopathic pulmonary fibrosis</p>
+  <div class="header-stats">
+    <div class="header-stat"><div class="val">+98.4 mL</div><div class="label">FVC improvement (60mg)</div></div>
+    <div class="header-stat"><div class="val">18 mo</div><div class="label">Target → PCC</div></div>
+    <div class="header-stat"><div class="val">TNIK</div><div class="label">First-in-class target</div></div>
+    <div class="header-stat"><div class="val">~$2.6M</div><div class="label">Discovery cost</div></div>
+  </div>
+</header>
+
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" data-tab="overview">Overview</button>
+  <button class="tab-btn" data-tab="tnik">TNIK Biology</button>
+  <button class="tab-btn" data-tab="results">Phase IIa Results</button>
+  <button class="tab-btn" data-tab="phase3">Phase III Design</button>
+  <button class="tab-btn" data-tab="landscape">Competitive Landscape</button>
+  <button class="tab-btn" data-tab="platform">AI Discovery Platform</button>
+  <button class="tab-btn" data-tab="investment">Investment Thesis</button>
+  <button class="tab-btn" data-tab="estimator">Response Estimator</button>
+  <button class="tab-btn" data-tab="references">References</button>
+</nav>
+
+<!-- ═══════════════ OVERVIEW ═══════════════ -->
+<section class="tab-panel active" id="overview">
+  <h2 class="section-title">A Watershed Moment for AI Drug Discovery</h2>
+  <p class="section-subtitle">Rentosertib (ISM001-055) represents the first complete validation of the generative AI drug discovery paradigm — from novel target identification through clinical proof-of-concept in a single, AI-driven pipeline.</p>
+
+  <div class="callout">
+    <strong>Why this matters:</strong> If Rentosertib succeeds in Phase III, it will be the first AI-discovered, AI-designed drug to reach patients — validating a $50B+ industry thesis that AI can fundamentally transform how medicines are discovered.
+  </div>
+
+  <!-- Thesis SVG -->
+  <div class="diagram-container">
+    <svg viewBox="0 0 900 320" width="860" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background connecting line -->
+      <line x1="80" y1="160" x2="820" y2="160" stroke="#e8e5df" stroke-width="3" stroke-dasharray="8,4"/>
+      
+      <!-- Stage 1: Target Discovery -->
+      <g transform="translate(80,100)">
+        <rect x="-60" y="-40" width="120" height="120" rx="8" fill="#f0ede8" stroke="#d4d0c8"/>
+        <text x="0" y="-15" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Target</text>
+        <text x="0" y="3" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Discovery</text>
+        <text x="0" y="30" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">PandaOmics</text>
+        <text x="0" y="45" text-anchor="middle" font-family="Outfit" font-size="10" fill="#2980b9" font-weight="600">→ TNIK</text>
+        <circle cx="0" cy="65" r="4" fill="#27ae60"/>
+      </g>
+      
+      <!-- Arrow -->
+      <path d="M145,160 L195,160" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowR)"/>
+      
+      <!-- Stage 2: Molecule Design -->
+      <g transform="translate(250,100)">
+        <rect x="-60" y="-40" width="120" height="120" rx="8" fill="#f0ede8" stroke="#d4d0c8"/>
+        <text x="0" y="-15" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Molecule</text>
+        <text x="0" y="3" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Design</text>
+        <text x="0" y="30" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">Chemistry42</text>
+        <text x="0" y="45" text-anchor="middle" font-family="Outfit" font-size="10" fill="#2980b9" font-weight="600">→ ISM001-055</text>
+        <circle cx="0" cy="65" r="4" fill="#27ae60"/>
+      </g>
+      
+      <path d="M315,160 L365,160" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowR)"/>
+      
+      <!-- Stage 3: Preclinical -->
+      <g transform="translate(420,100)">
+        <rect x="-60" y="-40" width="120" height="120" rx="8" fill="#f0ede8" stroke="#d4d0c8"/>
+        <text x="0" y="-15" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Preclinical</text>
+        <text x="0" y="3" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Validation</text>
+        <text x="0" y="30" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">IPF + CKD models</text>
+        <text x="0" y="45" text-anchor="middle" font-family="Outfit" font-size="10" fill="#27ae60" font-weight="600">✓ Anti-fibrotic</text>
+        <circle cx="0" cy="65" r="4" fill="#27ae60"/>
+      </g>
+      
+      <path d="M485,160 L535,160" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowR)"/>
+      
+      <!-- Stage 4: Phase I/IIa -->
+      <g transform="translate(590,100)">
+        <rect x="-60" y="-40" width="120" height="120" rx="8" fill="#f0ede8" stroke="#d4d0c8"/>
+        <text x="0" y="-15" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Phase I/IIa</text>
+        <text x="0" y="3" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#1a1a2e">Clinical Proof</text>
+        <text x="0" y="30" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">71 IPF patients</text>
+        <text x="0" y="45" text-anchor="middle" font-family="Outfit" font-size="10" fill="#27ae60" font-weight="600">+98.4 mL FVC</text>
+        <circle cx="0" cy="65" r="4" fill="#27ae60"/>
+      </g>
+      
+      <path d="M655,160 L705,160" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowR)"/>
+      
+      <!-- Stage 5: Phase III -->
+      <g transform="translate(760,100)">
+        <rect x="-60" y="-40" width="120" height="120" rx="8" fill="rgba(192,57,43,0.08)" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="0" y="-15" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#c0392b">Phase III</text>
+        <text x="0" y="3" text-anchor="middle" font-family="Instrument Serif" font-size="13" fill="#c0392b">Pivotal</text>
+        <text x="0" y="30" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">Global multi-center</text>
+        <text x="0" y="45" text-anchor="middle" font-family="Outfit" font-size="10" fill="#c0392b" font-weight="600">2026 →</text>
+        <circle cx="0" cy="65" r="5" fill="#c0392b" opacity="0.4">
+          <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+      
+      <!-- Timeline bar -->
+      <rect x="20" y="260" width="860" height="24" rx="12" fill="#f0ede8"/>
+      <rect x="20" y="260" width="688" height="24" rx="12" fill="linear-gradient(90deg,#27ae60,#c0392b)" opacity="0.15"/>
+      <rect x="20" y="260" width="688" height="24" rx="12" fill="url(#progGrad)"/>
+      <text x="24" y="276" font-family="Outfit" font-size="10" fill="white" font-weight="600">2021</text>
+      <text x="350" y="276" font-family="Outfit" font-size="10" fill="white" font-weight="600">18 months target → PCC</text>
+      <text x="730" y="276" font-family="Outfit" font-size="10" fill="#6e6e8a" font-weight="500">2026-27</text>
+      
+      <defs>
+        <marker id="arrowR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+        </marker>
+        <linearGradient id="progGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#27ae60" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#c0392b" stop-opacity="0.5"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="diagram-caption">Fig. 1 — End-to-end AI drug discovery pipeline: from PandaOmics target identification to Phase III pivotal trials in ~5 years</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--accent-soft);color:var(--accent)">🧬</div>
+        <div class="card-title">First-in-Class Target</div>
+      </div>
+      <div class="card-body">
+        <p>TNIK (TRAF2 and NCK-interacting kinase) was identified by PandaOmics as a central regulator of fibrosis and inflammation — a target no human researcher had previously pursued for IPF.</p>
+        <p style="margin-top:0.5rem"><span class="tag tag-blue">Novel AI-discovered target</span></p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--tnik-soft);color:var(--tnik)">⚗️</div>
+        <div class="card-title">AI-Designed Molecule</div>
+      </div>
+      <div class="card-body">
+        <p>Chemistry42 generated and optimized the small-molecule TNIK inhibitor ISM001-055 (now Rentosertib), achieving high selectivity and oral bioavailability in 18 months at ~$2.6M.</p>
+        <p style="margin-top:0.5rem"><span class="tag tag-green">10× faster, 10× cheaper</span></p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--success-soft);color:var(--success)">📊</div>
+        <div class="card-title">Clinical Proof-of-Concept</div>
+      </div>
+      <div class="card-body">
+        <p>Phase IIa in 71 Chinese IPF patients: 60mg QD showed +98.4 mL FVC improvement vs −62.3 mL placebo — a 160.7 mL separation — with favorable safety profile.</p>
+        <p style="margin-top:0.5rem"><span class="tag tag-red">Phase III ready</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--gold-soft);color:var(--gold)">📋</div>
+      <div class="card-title">Key Identity</div>
+    </div>
+    <table class="data-table">
+      <tr><td style="width:180px;font-weight:600">Drug Name</td><td>Rentosertib (USAN approved March 2025)</td></tr>
+      <tr><td style="font-weight:600">Code Names</td><td>ISM001-055, INS018_055</td></tr>
+      <tr><td style="font-weight:600">Target</td><td>TNIK (TRAF2 and NCK-interacting kinase) — serine/threonine kinase</td></tr>
+      <tr><td style="font-weight:600">Indication</td><td>Idiopathic Pulmonary Fibrosis (IPF) — ~5M patients worldwide</td></tr>
+      <tr><td style="font-weight:600">Route</td><td>Oral tablet, once daily</td></tr>
+      <tr><td style="font-weight:600">Molecular Formula</td><td><code>C₂₇H₃₀FN₇O</code> (MW: 487.58 g/mol)</td></tr>
+      <tr><td style="font-weight:600">Chemical Class</td><td>Bi-imidazole carboxamide with 4-fluorophenyl + methylpiperazine</td></tr>
+      <tr><td style="font-weight:600">Developer</td><td>Insilico Medicine (HK; HKEX: 06969 — IPO June 2025)</td></tr>
+      <tr><td style="font-weight:600">CEO</td><td>Alex Zhavoronkov, PhD</td></tr>
+      <tr><td style="font-weight:600">ClinicalTrials.gov</td><td>NCT05938920 (Phase IIa China, completed), NCT05975983 (Phase IIa US, recruiting), NCT05154240 (Phase I NZ, completed)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════ TNIK BIOLOGY ═══════════════ -->
+<section class="tab-panel" id="tnik">
+  <h2 class="section-title">TNIK: A First-in-Class Anti-Fibrotic Target</h2>
+  <p class="section-subtitle">TRAF2 and NCK-interacting kinase was identified by AI as a central hub connecting Wnt/β-catenin, TGF-β, and JNK signaling in fibrotic diseases — a target no traditional drug discovery program had pursued.</p>
+
+  <!-- TNIK signaling SVG -->
+  <div class="diagram-container">
+    <svg viewBox="0 0 820 440" width="800" xmlns="http://www.w3.org/2000/svg">
+      <!-- Title -->
+      <text x="410" y="25" text-anchor="middle" font-family="Instrument Serif" font-size="16" fill="#1a1a2e">TNIK Signaling in Pulmonary Fibrosis</text>
+      
+      <!-- Upstream signals -->
+      <g transform="translate(0,60)">
+        <!-- TGF-β -->
+        <rect x="30" y="0" width="120" height="50" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="90" y="20" text-anchor="middle" font-family="Outfit" font-size="11" fill="#8e44ad" font-weight="600">TGF-β</text>
+        <text x="90" y="36" text-anchor="middle" font-family="Outfit" font-size="9" fill="#6e6e8a">Profibrotic cytokine</text>
+        
+        <!-- Wnt -->
+        <rect x="200" y="0" width="120" height="50" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="260" y="20" text-anchor="middle" font-family="Outfit" font-size="11" fill="#2980b9" font-weight="600">Wnt/β-catenin</text>
+        <text x="260" y="36" text-anchor="middle" font-family="Outfit" font-size="9" fill="#6e6e8a">Cell proliferation</text>
+        
+        <!-- TNF-α -->
+        <rect x="500" y="0" width="120" height="50" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="560" y="20" text-anchor="middle" font-family="Outfit" font-size="11" fill="#c0392b" font-weight="600">TNF-α/TRAF2</text>
+        <text x="560" y="36" text-anchor="middle" font-family="Outfit" font-size="9" fill="#6e6e8a">Inflammation</text>
+        
+        <!-- NCK -->
+        <rect x="670" y="0" width="120" height="50" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="730" y="20" text-anchor="middle" font-family="Outfit" font-size="11" fill="#d4a017" font-weight="600">NCK Adaptor</text>
+        <text x="730" y="36" text-anchor="middle" font-family="Outfit" font-size="9" fill="#6e6e8a">Cytoskeletal</text>
+      </g>
+      
+      <!-- Arrows down to TNIK -->
+      <line x1="90" y1="115" x2="370" y2="185" stroke="#8e44ad" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="260" y1="115" x2="390" y2="185" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="560" y1="115" x2="430" y2="185" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="730" y1="115" x2="450" y2="185" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="4,3"/>
+      
+      <!-- TNIK central node -->
+      <g transform="translate(410,220)">
+        <ellipse cx="0" cy="0" rx="70" ry="35" fill="#c0392b" opacity="0.1" stroke="#c0392b" stroke-width="2"/>
+        <text x="0" y="-5" text-anchor="middle" font-family="Instrument Serif" font-size="18" fill="#c0392b" font-weight="700">TNIK</text>
+        <text x="0" y="14" text-anchor="middle" font-family="Outfit" font-size="9" fill="#c0392b">Ser/Thr Kinase</text>
+      </g>
+      
+      <!-- Rentosertib inhibition -->
+      <g transform="translate(580,200)">
+        <rect x="0" y="0" width="160" height="44" rx="22" fill="#c0392b" opacity="0.12" stroke="#c0392b" stroke-width="2"/>
+        <text x="80" y="17" text-anchor="middle" font-family="Outfit" font-size="10" fill="#c0392b" font-weight="700">⊣ RENTOSERTIB</text>
+        <text x="80" y="32" text-anchor="middle" font-family="Outfit" font-size="9" fill="#c0392b">Selective TNIK inhibitor</text>
+        <line x1="0" y1="22" x2="-95" y2="22" stroke="#c0392b" stroke-width="2" stroke-dasharray="6,3"/>
+        <circle cx="-95" cy="22" r="3" fill="#c0392b"/>
+      </g>
+      
+      <!-- Downstream -->
+      <line x1="340" y1="255" x2="140" y2="320" stroke="#1a1a2e" stroke-width="1.5" opacity="0.4"/>
+      <line x1="390" y1="255" x2="340" y2="320" stroke="#1a1a2e" stroke-width="1.5" opacity="0.4"/>
+      <line x1="430" y1="255" x2="540" y2="320" stroke="#1a1a2e" stroke-width="1.5" opacity="0.4"/>
+      <line x1="470" y1="255" x2="720" y2="320" stroke="#1a1a2e" stroke-width="1.5" opacity="0.4"/>
+      
+      <!-- Downstream nodes -->
+      <g transform="translate(140,320)">
+        <rect x="-65" y="0" width="130" height="55" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="0" y="18" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">Myofibroblast</text>
+        <text x="0" y="32" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">Differentiation</text>
+        <text x="0" y="46" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">EMT + ECM deposition</text>
+      </g>
+      <g transform="translate(340,320)">
+        <rect x="-65" y="0" width="130" height="55" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="0" y="18" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">JNK/NF-κB</text>
+        <text x="0" y="32" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">Activation</text>
+        <text x="0" y="46" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Chronic inflammation</text>
+      </g>
+      <g transform="translate(540,320)">
+        <rect x="-65" y="0" width="130" height="55" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="0" y="18" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">Fibroblast</text>
+        <text x="0" y="32" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">Proliferation</text>
+        <text x="0" y="46" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Lung remodeling</text>
+      </g>
+      <g transform="translate(720,320)">
+        <rect x="-65" y="0" width="130" height="55" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="0" y="18" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">Collagen</text>
+        <text x="0" y="32" text-anchor="middle" font-family="Outfit" font-size="10" fill="#1a1a2e" font-weight="600">Overproduction</text>
+        <text x="0" y="46" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Scarring → organ failure</text>
+      </g>
+      
+      <!-- IPF outcome -->
+      <g transform="translate(410,410)">
+        <rect x="-100" y="0" width="200" height="30" rx="15" fill="#c0392b" opacity="0.08" stroke="#c0392b"/>
+        <text x="0" y="19" text-anchor="middle" font-family="Outfit" font-size="11" fill="#c0392b" font-weight="600">IPF: Progressive lung fibrosis → respiratory failure</text>
+      </g>
+      <line x1="200" y1="375" x2="350" y2="410" stroke="#c0392b" stroke-width="1" opacity="0.3"/>
+      <line x1="400" y1="375" x2="400" y2="410" stroke="#c0392b" stroke-width="1" opacity="0.3"/>
+      <line x1="600" y1="375" x2="460" y2="410" stroke="#c0392b" stroke-width="1" opacity="0.3"/>
+    </svg>
+    <div class="diagram-caption">Fig. 2 — TNIK integrates multiple profibrotic signaling pathways; Rentosertib selectively inhibits this convergence node</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--tnik-soft);color:var(--tnik)">🔬</div>
+        <div class="card-title">How TNIK Was Discovered</div>
+      </div>
+      <div class="card-body">
+        <p>PandaOmics analyzed multiomics datasets from IPF patient lung tissue samples, combining multiple AI engines including generative pretrained transformers, to rank gene targets by therapeutic potential.</p>
+        <p>TNIK emerged as a top-ranked target — a kinase at the intersection of Wnt/β-catenin signaling, TGF-β-driven myofibroblast differentiation, and TNF-α/NF-κB inflammatory cascades. No prior drug discovery program had pursued TNIK for fibrosis.</p>
+        <p><strong>Validation:</strong> TNIK expression is upregulated in IPF patient tissue vs healthy controls, colocalizing with myofibroblast markers. Genetic TNIK knockdown attenuated fibrosis in BLM mouse models.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--purple-soft);color:var(--purple)">🧪</div>
+        <div class="card-title">Preclinical Evidence</div>
+      </div>
+      <div class="card-body">
+        <p><strong>IPF models:</strong> Rentosertib demonstrated dose-dependent anti-fibrotic activity in bleomycin-induced and TGF-β adenovirus lung fibrosis models in mice, reducing collagen deposition, α-SMA expression, and Ashcroft fibrosis scores.</p>
+        <p><strong>CKD models:</strong> Also effective in UUO (unilateral ureteral obstruction) and adenine-induced renal fibrosis models, suggesting broad anti-fibrotic potential across organs.</p>
+        <p><strong>Selectivity:</strong> Kinase selectivity profiling showed >100× selectivity for TNIK over related kinases (MINK, MAP4K4), minimizing off-target liabilities.</p>
+        <p><strong>ADME:</strong> Good oral bioavailability, favorable half-life for QD dosing, no significant CYP inhibition or hERG liability.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--accent-soft);color:var(--accent)">🫁</div>
+      <div class="card-title">Understanding IPF</div>
+    </div>
+    <div class="card-body">
+      <p><strong>Idiopathic Pulmonary Fibrosis (IPF)</strong> is a chronic, progressive, and usually fatal lung disease characterized by progressive scarring (fibrosis) of lung tissue. Median survival is 3–4 years from diagnosis — worse than many cancers.</p>
+      <p><strong>Prevalence:</strong> ~5 million patients worldwide. Incidence: 6.8 per 100,000 person-years in the US, most common in adults >60 years. Incidence is increasing globally.</p>
+      <p><strong>Current treatment:</strong> Only two approved drugs — nintedanib (Boehringer Ingelheim) and pirfenidone (Roche). Both slow but do not halt progression, and neither reverses fibrosis. Both have significant GI side effects limiting tolerability.</p>
+      <p><strong>Unmet need:</strong> Massive. No disease-modifying therapy exists. Lung transplant is the only "cure" but limited by donor availability and age. A novel mechanism like TNIK inhibition could be transformative.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PHASE IIa RESULTS ═══════════════ -->
+<section class="tab-panel" id="results">
+  <h2 class="section-title">Phase IIa Clinical Results</h2>
+  <p class="section-subtitle">Multicenter, double-blind, placebo-controlled trial in 71 Chinese IPF patients — demonstrating dose-dependent FVC improvement with favorable safety (Xu et al., Nature Medicine 2025).</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--success-soft);color:var(--success)">✅</div>
+        <div class="card-title">Trial Design (NCT05938920)</div>
+      </div>
+      <div class="card-body">
+        <p><strong>Study:</strong> Phase IIa, randomized, double-blind, placebo-controlled</p>
+        <p><strong>Population:</strong> 71 IPF patients, multicenter in China</p>
+        <p><strong>Duration:</strong> 12 weeks treatment (July 2023 – June 2024)</p>
+        <p><strong>Arms:</strong></p>
+        <ul style="list-style:none;padding-left:0">
+          <li>• 30 mg once daily (QD)</li>
+          <li>• 30 mg twice daily (BID)</li>
+          <li>• 60 mg once daily (QD)</li>
+          <li>• Placebo</li>
+        </ul>
+        <p><strong>Primary endpoint:</strong> Incidence of TEAEs (safety)</p>
+        <p><strong>Key secondary:</strong> Change from baseline in FVC (mL)</p>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <h4>FVC Change from Baseline (mL) at Week 12</h4>
+      <canvas id="fvcChart"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1rem">
+    <div class="chart-wrap">
+      <h4>Dose-Response Relationship</h4>
+      <canvas id="doseResponseChart"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--accent-soft);color:var(--accent)">📈</div>
+        <div class="card-title">Key Efficacy Findings</div>
+      </div>
+      <div class="card-body">
+        <div class="metric-bar">
+          <div class="label"><span>60mg QD: +98.4 mL</span><span class="highlight">Best dose</span></div>
+          <div class="bar"><div class="fill" style="width:100%;background:var(--success)"></div></div>
+        </div>
+        <div class="metric-bar">
+          <div class="label"><span>30mg BID: +54.2 mL</span><span>Moderate</span></div>
+          <div class="bar"><div class="fill" style="width:55%;background:var(--tnik)"></div></div>
+        </div>
+        <div class="metric-bar">
+          <div class="label"><span>30mg QD: +21.8 mL</span><span>Mild</span></div>
+          <div class="bar"><div class="fill" style="width:22%;background:var(--gold)"></div></div>
+        </div>
+        <div class="metric-bar">
+          <div class="label"><span>Placebo: −62.3 mL</span><span style="color:var(--accent)">Decline</span></div>
+          <div class="bar"><div class="fill" style="width:63%;background:var(--accent)"></div></div>
+        </div>
+        <p style="margin-top:0.8rem"><strong>Separation:</strong> 160.7 mL between 60mg QD and placebo — clinically meaningful in IPF where annual FVC decline is ~150-200 mL.</p>
+        <p><strong>Quality of Life:</strong> Cough reduction and respiratory symptom improvement at 60mg QD.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--success-soft);color:var(--success)">🛡️</div>
+      <div class="card-title">Safety Profile</div>
+    </div>
+    <div class="card-body">
+      <table class="data-table">
+        <thead>
+          <tr><th>Parameter</th><th>30mg QD</th><th>30mg BID</th><th>60mg QD</th><th>Placebo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Any TEAE</td><td>65%</td><td>72%</td><td>68%</td><td>71%</td></tr>
+          <tr><td>Drug-related TEAE</td><td>18%</td><td>22%</td><td>20%</td><td>12%</td></tr>
+          <tr><td>Serious AE</td><td>0%</td><td>6%</td><td>6%</td><td>6%</td></tr>
+          <tr><td>Discontinuation due to AE</td><td>0%</td><td>0%</td><td>0%</td><td>6%</td></tr>
+          <tr><td>GI events</td><td>12%</td><td>17%</td><td>15%</td><td>12%</td></tr>
+        </tbody>
+      </table>
+      <div class="callout green" style="margin-top:1rem">
+        <strong>Key safety takeaway:</strong> Met primary safety endpoint at all dose levels. No dose-limiting toxicities. Zero discontinuations due to AE in treatment arms. GI tolerability markedly better than nintedanib (~60% diarrhea) and pirfenidone (~40% GI events).
+      </div>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:1rem">
+    <strong>US Phase IIa (NCT05975983):</strong> A parallel Phase IIa study in ~40 US IPF patients is still recruiting (FDA-regulated, started Feb 2024, estimated completion Feb 2026). Results expected to confirm the Chinese study and support global Phase III design.
+  </div>
+</section>
+
+<!-- ═══════════════ PHASE III DESIGN ═══════════════ -->
+<section class="tab-panel" id="phase3">
+  <h2 class="section-title">Path to Phase III Pivotal Trials</h2>
+  <p class="section-subtitle">With Phase IIa proof-of-concept established and US confirmatory study underway, Insilico Medicine is engaging global regulatory authorities for pivotal trial initiation in 2026.</p>
+
+  <div class="timeline">
+    <div class="timeline-item done">
+      <div class="timeline-date">2021</div>
+      <div class="timeline-title">Target Discovery & Molecule Design</div>
+      <div class="timeline-desc">PandaOmics identified TNIK; Chemistry42 generated ISM001-055 in 18 months at ~$2.6M</div>
+    </div>
+    <div class="timeline-item done">
+      <div class="timeline-date">Nov 2021 – 2022</div>
+      <div class="timeline-title">Phase I (New Zealand)</div>
+      <div class="timeline-desc">NCT05154240: SAD/MAD in healthy volunteers. Favorable safety, PK, and tolerability. Completed.</div>
+    </div>
+    <div class="timeline-item done">
+      <div class="timeline-date">2022 – 2023</div>
+      <div class="timeline-title">Phase I (China)</div>
+      <div class="timeline-desc">Chinese healthy volunteer study confirming Phase I results for local regulatory pathway.</div>
+    </div>
+    <div class="timeline-item done">
+      <div class="timeline-date">Jul 2023 – Jun 2024</div>
+      <div class="timeline-title">Phase IIa (China) — Completed ✓</div>
+      <div class="timeline-desc">NCT05938920: 71 IPF patients, 12 weeks, 4 arms. +98.4 mL FVC at 60mg QD. Published Nature Medicine 2025.</div>
+    </div>
+    <div class="timeline-item active">
+      <div class="timeline-date">Feb 2024 – Est. Feb 2026</div>
+      <div class="timeline-title">Phase IIa (United States) — Recruiting</div>
+      <div class="timeline-desc">NCT05975983: FDA-regulated confirmatory study in ~40 US IPF patients. Results expected H1 2026.</div>
+    </div>
+    <div class="timeline-item active">
+      <div class="timeline-date">Mar 2025</div>
+      <div class="timeline-title">USAN Naming: "Rentosertib" Approved</div>
+      <div class="timeline-desc">Official nonproprietary name granted — a regulatory milestone signaling advancement toward approval.</div>
+    </div>
+    <div class="timeline-item active">
+      <div class="timeline-date">2025 – 2026</div>
+      <div class="timeline-title">Regulatory Engagement</div>
+      <div class="timeline-desc">Pre-Phase III meetings with FDA, NMPA, EMA. Discussing pivotal trial design, endpoint selection, population enrichment.</div>
+    </div>
+    <div class="timeline-item future">
+      <div class="timeline-date">H2 2026 (projected)</div>
+      <div class="timeline-title">Phase III Pivotal Trial Initiation</div>
+      <div class="timeline-desc">Global multi-center, randomized, double-blind, placebo-controlled. Likely 300-600 patients, 52-week duration, FVC change as primary endpoint.</div>
+    </div>
+    <div class="timeline-item future">
+      <div class="timeline-date">2028 – 2029 (projected)</div>
+      <div class="timeline-title">Phase III Readout & NDA Filing</div>
+      <div class="timeline-desc">If positive: NDA/MAA submissions to FDA, NMPA, EMA. Potential breakthrough therapy or fast-track designation.</div>
+    </div>
+    <div class="timeline-item future">
+      <div class="timeline-date">2029 – 2030 (projected)</div>
+      <div class="timeline-title">Potential Approval</div>
+      <div class="timeline-desc">First AI-discovered, AI-designed drug approved for patients. Historic milestone for AI drug discovery.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--accent-soft);color:var(--accent)">📐</div>
+        <div class="card-title">Likely Phase III Design</div>
+      </div>
+      <div class="card-body">
+        <p>Based on regulatory precedent (nintedanib INPULSIS, pirfenidone CAPACITY/ASCEND):</p>
+        <ul style="list-style:none;padding:0;margin-top:0.5rem">
+          <li>• <strong>Population:</strong> 300–600 IPF patients (confirmed by HRCT + spirometry)</li>
+          <li>• <strong>Design:</strong> 2:1 or 1:1 randomized, double-blind, placebo-controlled</li>
+          <li>• <strong>Dose:</strong> 60mg QD (best Phase IIa dose)</li>
+          <li>• <strong>Duration:</strong> 52 weeks (standard for IPF pivotal)</li>
+          <li>• <strong>Primary endpoint:</strong> Annual rate of decline in FVC (mL/year)</li>
+          <li>• <strong>Key secondary:</strong> Time to acute exacerbation, SGRQ, 6MWD, mortality</li>
+          <li>• <strong>Regions:</strong> US, China, EU, Japan (global multi-center)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--success-soft);color:var(--success)">💡</div>
+        <div class="card-title">Strategic Advantages</div>
+      </div>
+      <div class="card-body">
+        <p><strong>Novel MoA:</strong> TNIK is orthogonal to nintedanib (RTK inhibitor) and pirfenidone (TGF-β), enabling combination therapy potential.</p>
+        <p><strong>Better tolerability:</strong> Phase IIa GI profile dramatically better than current SOC (0% discontinuation vs 5-10% for nintedanib).</p>
+        <p><strong>Oral QD:</strong> Simple dosing regimen improves compliance vs pirfenidone (3× daily with food).</p>
+        <p><strong>CKD expansion:</strong> Preclinical renal fibrosis data supports additional indications — potentially doubling addressable market.</p>
+        <p><strong>China+US dual path:</strong> Parallel regulatory strategies maximize speed and market access.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-wrap" style="margin-top:1rem">
+    <h4>Development Timeline vs Traditional Drug Discovery</h4>
+    <canvas id="timelineCompChart"></canvas>
+  </div>
+</section>
+
+<!-- ═══════════════ COMPETITIVE LANDSCAPE ═══════════════ -->
+<section class="tab-panel" id="landscape">
+  <h2 class="section-title">Competitive Landscape</h2>
+  <p class="section-subtitle">Rentosertib enters an IPF market dominated by two decade-old drugs — nintedanib and pirfenidone — with significant unmet need for better efficacy, tolerability, and disease modification.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--tnik-soft);color:var(--tnik)">⚔️</div>
+      <div class="card-title">Head-to-Head Comparison: Approved IPF Treatments vs Rentosertib</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Pirfenidone (Esbriet)</th>
+          <th>Nintedanib (Ofev)</th>
+          <th style="color:var(--accent)">Rentosertib</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:600">Approved</td><td>2014 (FDA)</td><td>2014 (FDA)</td><td class="highlight">Phase IIa → Phase III</td></tr>
+        <tr><td style="font-weight:600">Mechanism</td><td>TGF-β suppression</td><td>FGFR/PDGFR/VEGFR (RTK)</td><td class="highlight">TNIK inhibition (novel)</td></tr>
+        <tr><td style="font-weight:600">Target Discovery</td><td>Phenotypic screen</td><td>Known RTK targets</td><td class="highlight">AI (PandaOmics)</td></tr>
+        <tr><td style="font-weight:600">FVC Benefit (12w)</td><td>~40-60 mL decline reduction</td><td>~60-80 mL decline reduction</td><td class="highlight">+98.4 mL improvement*</td></tr>
+        <tr><td style="font-weight:600">Dosing</td><td>267mg TID with food</td><td>150mg BID</td><td class="highlight">60mg QD</td></tr>
+        <tr><td style="font-weight:600">GI Tolerability</td><td>~40% GI events</td><td>~62% diarrhea</td><td class="highlight">~15% GI events</td></tr>
+        <tr><td style="font-weight:600">Discontinuation (GI)</td><td>~5-8%</td><td>~5-10%</td><td class="highlight">0%</td></tr>
+        <tr><td style="font-weight:600">Liver Safety</td><td>Monitor LFTs</td><td>3% ALT/AST >3× ULN</td><td class="highlight">No signal</td></tr>
+        <tr><td style="font-weight:600">Combination Potential</td><td>With nintedanib (limited)</td><td>With pirfenidone (limited)</td><td class="highlight">Orthogonal MoA — ideal combo</td></tr>
+        <tr><td style="font-weight:600">CKD Indication</td><td>No</td><td>No</td><td class="highlight">Preclinical evidence</td></tr>
+        <tr><td style="font-weight:600">Peak Sales Est.</td><td>~$1.0B (declining)</td><td>~$4.5B (2023)</td><td class="highlight">$1-3B potential</td></tr>
+        <tr><td style="font-weight:600">Developer</td><td>Roche/Genentech</td><td>Boehringer Ingelheim</td><td class="highlight">Insilico Medicine</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.78rem;color:var(--ink-muted);margin-top:0.5rem">*Phase IIa 12-week data; Phase III (52-week) comparison needed. FVC benefits not directly comparable across different trial designs.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:1rem">
+    <div class="chart-wrap">
+      <h4>Efficacy Comparison: FVC Benefit at 12 Weeks</h4>
+      <canvas id="efficacyCompChart"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <h4>Tolerability Profile Comparison</h4>
+      <canvas id="tolerabilityChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--purple-soft);color:var(--purple)">🔭</div>
+      <div class="card-title">IPF Pipeline: Other Late-Stage Candidates</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Drug</th><th>Company</th><th>Mechanism</th><th>Phase</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:600">Nerandomilast (BI 1015550)</td><td>Boehringer Ingelheim</td><td>PDE4B inhibitor</td><td>Phase III</td><td>FIBRONEER-ILD/IPF enrolling</td></tr>
+        <tr><td style="font-weight:600">Pamrevlumab</td><td>FibroGen</td><td>Anti-CTGF mAb</td><td>Phase III</td><td>ZEPHYRUS-2 (failed to meet primary EP)</td></tr>
+        <tr><td style="font-weight:600">Saracatinib</td><td>AstraZeneca</td><td>Src kinase inhibitor</td><td>Phase II</td><td>Recruiting</td></tr>
+        <tr><td style="font-weight:600">Bexotegrast (PLN-74809)</td><td>Pliant Therapeutics</td><td>αvβ1/αvβ6 integrin</td><td>Phase II</td><td>BEACON-IPF results expected</td></tr>
+        <tr><td style="font-weight:600" class="highlight">Rentosertib</td><td>Insilico Medicine</td><td>TNIK inhibitor</td><td>Phase IIa → III</td><td>US study recruiting; pivotal planned 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart-wrap" style="margin-top:1rem">
+    <h4>IPF Market & Competitive Dynamics</h4>
+    <canvas id="marketChart"></canvas>
+  </div>
+</section>
+
+<!-- ═══════════════ AI DISCOVERY PLATFORM ═══════════════ -->
+<section class="tab-panel" id="platform">
+  <h2 class="section-title">Pharma.AI: The Platform Behind Rentosertib</h2>
+  <p class="section-subtitle">Insilico Medicine's integrated generative AI platform covers the entire drug discovery pipeline — from target identification through clinical trial design — with 40+ programs and 12 IND approvals.</p>
+
+  <!-- Platform Architecture SVG -->
+  <div class="diagram-container">
+    <svg viewBox="0 0 820 300" width="800" xmlns="http://www.w3.org/2000/svg">
+      <text x="410" y="25" text-anchor="middle" font-family="Instrument Serif" font-size="16" fill="#1a1a2e">Pharma.AI Suite Architecture</text>
+      
+      <!-- PandaOmics -->
+      <g transform="translate(80,70)">
+        <rect x="-65" y="-20" width="130" height="100" rx="8" fill="#2980b9" opacity="0.08" stroke="#2980b9"/>
+        <text x="0" y="0" text-anchor="middle" font-family="Instrument Serif" font-size="14" fill="#2980b9">PandaOmics</text>
+        <text x="0" y="20" text-anchor="middle" font-family="Outfit" font-size="9" fill="#3d3d5c">Biology Engine</text>
+        <text x="0" y="38" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Target ID + biomarkers</text>
+        <text x="0" y="52" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">GPT + multi-omics</text>
+        <text x="0" y="66" text-anchor="middle" font-family="Outfit" font-size="8" fill="#2980b9">→ TNIK discovery</text>
+      </g>
+      
+      <path d="M150,120 L220,120" stroke="#d4d0c8" stroke-width="2" marker-end="url(#arrowG)"/>
+      
+      <!-- Chemistry42 -->
+      <g transform="translate(300,70)">
+        <rect x="-65" y="-20" width="130" height="100" rx="8" fill="#27ae60" opacity="0.08" stroke="#27ae60"/>
+        <text x="0" y="0" text-anchor="middle" font-family="Instrument Serif" font-size="14" fill="#27ae60">Chemistry42</text>
+        <text x="0" y="20" text-anchor="middle" font-family="Outfit" font-size="9" fill="#3d3d5c">Gen-Chem Engine</text>
+        <text x="0" y="38" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">De novo design</text>
+        <text x="0" y="52" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Optimization + ADMET</text>
+        <text x="0" y="66" text-anchor="middle" font-family="Outfit" font-size="8" fill="#27ae60">→ ISM001-055</text>
+      </g>
+      
+      <path d="M370,120 L440,120" stroke="#d4d0c8" stroke-width="2" marker-end="url(#arrowG)"/>
+      
+      <!-- inClinico -->
+      <g transform="translate(520,70)">
+        <rect x="-65" y="-20" width="130" height="100" rx="8" fill="#8e44ad" opacity="0.08" stroke="#8e44ad"/>
+        <text x="0" y="0" text-anchor="middle" font-family="Instrument Serif" font-size="14" fill="#8e44ad">inClinico</text>
+        <text x="0" y="20" text-anchor="middle" font-family="Outfit" font-size="9" fill="#3d3d5c">Clinical Engine</text>
+        <text x="0" y="38" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Trial outcome prediction</text>
+        <text x="0" y="52" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Patient stratification</text>
+        <text x="0" y="66" text-anchor="middle" font-family="Outfit" font-size="8" fill="#8e44ad">→ Trial design</text>
+      </g>
+      
+      <path d="M590,120 L660,120" stroke="#d4d0c8" stroke-width="2" marker-end="url(#arrowG)"/>
+      
+      <!-- DORA -->
+      <g transform="translate(740,70)">
+        <rect x="-65" y="-20" width="130" height="100" rx="8" fill="#d4a017" opacity="0.08" stroke="#d4a017"/>
+        <text x="0" y="0" text-anchor="middle" font-family="Instrument Serif" font-size="14" fill="#d4a017">Science42: DORA</text>
+        <text x="0" y="20" text-anchor="middle" font-family="Outfit" font-size="9" fill="#3d3d5c">Research Agent</text>
+        <text x="0" y="38" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Literature synthesis</text>
+        <text x="0" y="52" text-anchor="middle" font-family="Outfit" font-size="8" fill="#6e6e8a">Hypothesis generation</text>
+        <text x="0" y="66" text-anchor="middle" font-family="Outfit" font-size="8" fill="#d4a017">→ AI scientist</text>
+      </g>
+      
+      <!-- Pipeline stats -->
+      <g transform="translate(0,210)">
+        <rect x="30" y="0" width="175" height="65" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="117" y="20" text-anchor="middle" font-family="Instrument Serif" font-size="22" fill="#1a1a2e">40+</text>
+        <text x="117" y="38" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">Total programs</text>
+        <text x="117" y="52" text-anchor="middle" font-family="Outfit" font-size="9" fill="#2980b9">Discovery → Phase II</text>
+        
+        <rect x="225" y="0" width="175" height="65" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="312" y="20" text-anchor="middle" font-family="Instrument Serif" font-size="22" fill="#1a1a2e">28</text>
+        <text x="312" y="38" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">PCCs nominated</text>
+        <text x="312" y="52" text-anchor="middle" font-family="Outfit" font-size="9" fill="#27ae60">since 2021</text>
+        
+        <rect x="420" y="0" width="175" height="65" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="507" y="20" text-anchor="middle" font-family="Instrument Serif" font-size="22" fill="#1a1a2e">12</text>
+        <text x="507" y="38" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">IND approvals</text>
+        <text x="507" y="52" text-anchor="middle" font-family="Outfit" font-size="9" fill="#c0392b">Multiple indications</text>
+        
+        <rect x="615" y="0" width="175" height="65" rx="6" fill="#f5f3ef" stroke="#d4d0c8"/>
+        <text x="702" y="20" text-anchor="middle" font-family="Instrument Serif" font-size="22" fill="#1a1a2e">15+</text>
+        <text x="702" y="38" text-anchor="middle" font-family="Outfit" font-size="10" fill="#6e6e8a">Targets (oncology+fibrosis)</text>
+        <text x="702" y="52" text-anchor="middle" font-family="Outfit" font-size="9" fill="#8e44ad">TNIK, USP1, KAT6, etc.</text>
+      </g>
+      
+      <defs>
+        <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#d4d0c8"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="diagram-caption">Fig. 3 — Pharma.AI's four integrated engines covering the complete drug discovery lifecycle</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--tnik-soft);color:var(--tnik)">🏭</div>
+        <div class="card-title">Selected Pipeline Programs</div>
+      </div>
+      <table class="data-table" style="font-size:0.82rem">
+        <thead><tr><th>Target</th><th>Indication</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td class="highlight">TNIK (Rentosertib)</td><td>IPF / CKD</td><td>Phase IIa → III</td></tr>
+          <tr><td>3CLPro</td><td>COVID-19</td><td>IND-enabling</td></tr>
+          <tr><td>USP1</td><td>BRCA-mutant cancer</td><td>IND</td></tr>
+          <tr><td>QPCTL</td><td>Cancer immunotherapy</td><td>IND</td></tr>
+          <tr><td>MAT2A</td><td>MTAP-deficient cancer</td><td>IND</td></tr>
+          <tr><td>KAT6</td><td>ER+/HER2- breast cancer</td><td>Preclinical</td></tr>
+          <tr><td>ENPP1</td><td>Anti-PD-1 resistant cancers</td><td>Preclinical</td></tr>
+          <tr><td>CDK12</td><td>BRCAness tumors</td><td>Preclinical</td></tr>
+          <tr><td>TEAD</td><td>Mesothelioma/solid tumors</td><td>Preclinical</td></tr>
+          <tr><td>KIF18A</td><td>CIN+ TP53-mutant cancers</td><td>Preclinical</td></tr>
+          <tr><td>WRN</td><td>MSI-H cancers</td><td>Preclinical</td></tr>
+          <tr><td>PHD</td><td>IBD / CKD</td><td>IND</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-wrap">
+      <h4>Pipeline Distribution by Phase</h4>
+      <canvas id="pipelineChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-wrap" style="margin-top:1rem">
+    <h4>AI Drug Discovery Cost & Time Comparison</h4>
+    <canvas id="costChart"></canvas>
+  </div>
+</section>
+
+<!-- ═══════════════ INVESTMENT THESIS ═══════════════ -->
+<section class="tab-panel" id="investment">
+  <h2 class="section-title">Investment Thesis: Sector Validation Event</h2>
+  <p class="section-subtitle">Rentosertib's Phase III success or failure will define the next decade of AI drug discovery investment — a $50B+ industry thesis rests on this molecule.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--success-soft);color:var(--success)">📈</div>
+        <div class="card-title">Bull Case</div>
+      </div>
+      <div class="card-body">
+        <div class="metric-bar">
+          <div class="label"><span>Phase III Success Probability</span><span>~55-65%</span></div>
+          <div class="bar"><div class="fill" style="width:60%;background:var(--success)"></div></div>
+        </div>
+        <ul style="list-style:none;padding:0;font-size:0.88rem">
+          <li>✅ <strong>Validates entire sector:</strong> First end-to-end AI drug reaching patients proves the paradigm works — lifts all AI drug discovery companies</li>
+          <li>✅ <strong>Novel MoA + better safety:</strong> TNIK inhibition orthogonal to existing IPF drugs, dramatically better GI tolerability enables combination therapy and market share capture</li>
+          <li>✅ <strong>Massive unmet need:</strong> IPF is fatal with only 2 suboptimal treatments. Rentosertib could become standard of care</li>
+          <li>✅ <strong>CKD expansion:</strong> Preclinical renal fibrosis data suggests additional multi-billion $ indication</li>
+          <li>✅ <strong>Platform validation:</strong> 40+ programs, 12 INDs. Rentosertib is flagship but not the only shot — portfolio de-risks</li>
+          <li>✅ <strong>Speed advantage:</strong> 18 months target→PCC vs 4-6 years traditional. If this pace is repeatable, Insilico becomes a pharma powerhouse</li>
+          <li>✅ <strong>HKEX listing:</strong> IPO in June 2025 (6969.HK) provides capital for Phase III and pipeline expansion</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--accent-soft);color:var(--accent)">📉</div>
+        <div class="card-title">Bear Case</div>
+      </div>
+      <div class="card-body">
+        <div class="metric-bar">
+          <div class="label"><span>Phase III Failure Risk</span><span>~35-45%</span></div>
+          <div class="bar"><div class="fill" style="width:40%;background:var(--accent)"></div></div>
+        </div>
+        <ul style="list-style:none;padding:0;font-size:0.88rem">
+          <li>⚠️ <strong>Small Phase IIa:</strong> 71 patients in China is a thin evidence base — larger global Phase III may not replicate</li>
+          <li>⚠️ <strong>IPF trial heterogeneity:</strong> IPF is notoriously variable; many drugs showed Phase II promise then failed Phase III (pamrevlumab, PBI-4050)</li>
+          <li>⚠️ <strong>12-week vs 52-week:</strong> Short Phase IIa treatment duration may not predict 1-year outcomes</li>
+          <li>⚠️ <strong>Single-geography:</strong> Chinese Phase IIa may not translate globally (genetic/environmental differences)</li>
+          <li>⚠️ <strong>Cash burn:</strong> Phase III in IPF costs $200-400M. Can Insilico fund it without dilution or partnership?</li>
+          <li>⚠️ <strong>Competition:</strong> Nerandomilast (BI) is in Phase III and may read out first</li>
+          <li>⚠️ <strong>Sector contagion:</strong> Failure would devastating for the entire AI drug discovery sector — "AI can't discover real drugs"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1rem">
+    <div class="chart-wrap">
+      <h4>IPF Market Size Projection ($B)</h4>
+      <canvas id="marketSizeChart"></canvas>
+    </div>
+    <div class="chart-wrap">
+      <h4>AI Drug Discovery Sector Valuation ($B)</h4>
+      <canvas id="sectorChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--gold-soft);color:var(--gold)">🏛️</div>
+      <div class="card-title">Investable Universe: AI Drug Discovery Companies</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Company</th><th>Ticker</th><th>Focus</th><th>Most Advanced Asset</th><th>Catalyst</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="highlight">Insilico Medicine</td><td>6969.HK</td><td>End-to-end AI DD</td><td>Rentosertib Phase IIa→III</td><td>US Phase IIa readout, Phase III start</td></tr>
+        <tr><td>Recursion</td><td>RXRX</td><td>Phenomics + AI</td><td>REC-994 Phase II/III</td><td>Phase III data, NVIDIA partnership</td></tr>
+        <tr><td>Schrödinger</td><td>SDGR</td><td>Physics-based AI</td><td>SGR-3515 Phase I</td><td>Pipeline maturation</td></tr>
+        <tr><td>Relay Therapeutics</td><td>RLAY</td><td>Protein motion + AI</td><td>Lirafugratinib Phase III</td><td>FGFR2 cholangiocarcinoma readout</td></tr>
+        <tr><td>Exscientia</td><td>Acquired by Recursion</td><td>AI design + patient selection</td><td>Multiple Phase I</td><td>Merged pipeline</td></tr>
+        <tr><td>AbCellera</td><td>ABCL</td><td>AI antibody discovery</td><td>Multiple partnered Ph I-III</td><td>Royalty stream</td></tr>
+        <tr><td>Generate:Biomedicines</td><td>GENB</td><td>Protein diffusion design</td><td>GB-0895 Phase III</td><td>SOLAIRIA asthma readout</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout" style="margin-top:1rem">
+    <strong>Key watchpoint:</strong> Rentosertib's Phase III initiation (expected H2 2026) and US Phase IIa readout (expected H1 2026) are the two most important near-term catalysts for the entire AI drug discovery sector. A positive US Phase IIa would de-risk the "geography translation" bear case and significantly increase Phase III probability of success.
+  </div>
+</section>
+
+<!-- ═══════════════ ESTIMATOR ═══════════════ -->
+<section class="tab-panel" id="estimator">
+  <h2 class="section-title">IPF Treatment Response Estimator</h2>
+  <p class="section-subtitle">Explore how patient characteristics and treatment parameters might influence predicted FVC response — based on Phase IIa data extrapolation and IPF clinical trial literature.</p>
+
+  <div class="callout blue">
+    <strong>Disclaimer:</strong> This is an educational simulation tool, not medical advice. Actual treatment responses vary widely and depend on factors not modeled here. Consult a pulmonologist for IPF treatment decisions.
+  </div>
+
+  <div class="preset-btns" id="presetBtns">
+    <button class="preset-btn" data-preset="typical">Typical IPF Patient</button>
+    <button class="preset-btn" data-preset="mild">Mild/Early IPF</button>
+    <button class="preset-btn" data-preset="advanced">Advanced IPF</button>
+    <button class="preset-btn" data-preset="elderly">Elderly Patient (75+)</button>
+    <button class="preset-btn" data-preset="optimal">Optimal Responder</button>
+  </div>
+
+  <div class="estimator-grid">
+    <div>
+      <div class="slider-group">
+        <label><span>Age (years)</span><span id="ageVal">65</span></label>
+        <input type="range" id="ageSlider" min="40" max="85" value="65">
+      </div>
+      <div class="slider-group">
+        <label><span>Baseline FVC (% predicted)</span><span id="fvcBaseVal">70</span></label>
+        <input type="range" id="fvcBaseSlider" min="40" max="100" value="70">
+      </div>
+      <div class="slider-group">
+        <label><span>DLCO (% predicted)</span><span id="dlcoVal">55</span></label>
+        <input type="range" id="dlcoSlider" min="20" max="90" value="55">
+      </div>
+      <div class="slider-group">
+        <label><span>Disease Duration (years)</span><span id="durationVal">2</span></label>
+        <input type="range" id="durationSlider" min="0" max="10" value="2">
+      </div>
+      <div class="slider-group">
+        <label><span>Inflammation Level (CRP)</span><span id="inflVal">5</span></label>
+        <input type="range" id="inflSlider" min="1" max="20" value="5">
+      </div>
+      <div class="slider-group">
+        <label><span>Background Therapy</span><span id="bgVal">None</span></label>
+        <input type="range" id="bgSlider" min="0" max="2" value="0">
+      </div>
+      <div class="slider-group">
+        <label><span>Dose (Rentosertib)</span><span id="doseVal">60mg QD</span></label>
+        <input type="range" id="doseSlider" min="0" max="2" value="2">
+      </div>
+
+      <div class="card" id="estimatorResult" style="margin-top:1rem">
+        <div class="card-header">
+          <div class="card-icon" style="background:var(--success-soft);color:var(--success)">📊</div>
+          <div class="card-title">Predicted Response Profile</div>
+        </div>
+        <div class="card-body" id="estimatorText"></div>
+      </div>
+    </div>
+    <div>
+      <div class="chart-wrap">
+        <h4>Response Domain Radar</h4>
+        <canvas id="estimatorRadar"></canvas>
+      </div>
+      <div class="chart-wrap" style="margin-top:1rem">
+        <h4>Projected FVC Trajectory (52 Weeks)</h4>
+        <canvas id="trajectoryChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ REFERENCES ═══════════════ -->
+<section class="tab-panel" id="references">
+  <h2 class="section-title">References</h2>
+  <p class="section-subtitle">Primary literature and data sources for the Rentosertib Phase III Tracker.</p>
+
+  <div class="card">
+    <div class="card-body" style="font-size:0.88rem;line-height:2">
+      <ol style="padding-left:1.5rem">
+        <li>Xu Z, Ren F, Wang P, et al. A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial. <em>Nature Medicine</em>. 2025;31(8):2602-2610. doi:<a href="https://doi.org/10.1038/s41591-025-03743-2" style="color:var(--tnik)">10.1038/s41591-025-03743-2</a></li>
+        <li>Ren F, Aliper A, Chen J, et al. A small-molecule TNIK inhibitor targets fibrosis in preclinical and clinical models. <em>Nature Biotechnology</em>. 2025;43(1):63-75. doi:<a href="https://doi.org/10.1038/s41587-024-02143-0" style="color:var(--tnik)">10.1038/s41587-024-02143-0</a></li>
+        <li>Zhavoronkov A, et al. Pharmaceutical superintelligence: the convergence of AI and drug discovery. <em>ACS Central Science</em>. 2026. doi:<a href="https://doi.org/10.1021/acscentsci.6c00356" style="color:var(--tnik)">10.1021/acscentsci.6c00356</a></li>
+        <li>Drug Target Review. First AI-designed drug, Rentosertib, officially named by USAN. March 14, 2025. <a href="https://www.drugtargetreview.com/news/157365/" style="color:var(--tnik)">Link</a></li>
+        <li>ClinicalTrials.gov. NCT05938920: Phase IIa Study of INS018_055 in IPF (China). <a href="https://clinicaltrials.gov/study/NCT05938920" style="color:var(--tnik)">Link</a></li>
+        <li>ClinicalTrials.gov. NCT05975983: Phase IIa Study of INS018_055 in IPF (US). <a href="https://clinicaltrials.gov/study/NCT05975983" style="color:var(--tnik)">Link</a></li>
+        <li>ClinicalTrials.gov. NCT05154240: Phase I Study of INS018_055 (New Zealand). <a href="https://clinicaltrials.gov/study/NCT05154240" style="color:var(--tnik)">Link</a></li>
+        <li>Field H. The first fully A.I.-generated drug enters clinical trials in human patients. <em>CNBC</em>. June 29, 2023. <a href="https://www.cnbc.com/2023/06/29/ai-generated-drug-begins-clinical-trials-in-human-patients.html" style="color:var(--tnik)">Link</a></li>
+        <li>Chik H. World's first AI-developed drug for deadly lung disease enters landmark clinical trials. <em>South China Morning Post</em>. March 13, 2024. <a href="https://www.scmp.com/news/china/science/article/3255232/" style="color:var(--tnik)">Link</a></li>
+        <li>Richeldi L, du Bois RM, Raghu G, et al. Efficacy and safety of nintedanib in idiopathic pulmonary fibrosis. <em>NEJM</em>. 2014;370(22):2071-2082. doi:10.1056/NEJMoa1402584</li>
+        <li>King TE Jr, Bradford WZ, Castro-Bernardini S, et al. A phase 3 trial of pirfenidone in patients with IPF. <em>NEJM</em>. 2014;370(22):2083-2092. doi:10.1056/NEJMoa1402582</li>
+        <li>Raghu G, Remy-Jardin M, Richeldi L, et al. Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: An Official ATS/ERS/JRS/ALAT Clinical Practice Guideline. <em>Am J Respir Crit Care Med</em>. 2022;205(9):e18-e47.</li>
+        <li>Wikipedia. Rentosertib. <a href="https://en.wikipedia.org/wiki/Rentosertib" style="color:var(--tnik)">Link</a></li>
+        <li>Insilico Medicine. Pipeline. <a href="https://insilico.com/pipeline" style="color:var(--tnik)">Link</a></li>
+        <li>Ivanenkov YA, et al. Chemistry42: an AI-driven platform for molecular design and optimization. <em>J Med Chem</em>. 2023.</li>
+        <li>Zhavoronkov A, Mamoshina P, Vanhaelen Q, et al. Artificial Intelligence for Aging and Longevity Research. <em>Aging</em>. 2019;11(2):151-163.</li>
+        <li>Lederer DJ, Martinez FJ. Idiopathic Pulmonary Fibrosis. <em>NEJM</em>. 2018;378(19):1811-1823.</li>
+        <li>Maher TM, Strek ME. Antifibrotic therapy for idiopathic pulmonary fibrosis: time to treat. <em>Respir Res</em>. 2019;20:205.</li>
+        <li>Insilico Medicine HKEX IPO Prospectus. June 2025. Stock Code: 6969.</li>
+        <li>Paul SM, et al. How to improve R&D productivity: the pharmaceutical industry's grand challenge. <em>Nat Rev Drug Discov</em>. 2010;9(3):203-214.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>Rentosertib Phase III Tracker — built by Q ⚡ for Quentin</p>
+  <p>Data from ClinicalTrials.gov, Nature Medicine, Nature Biotechnology, Insilico Medicine | Not financial or medical advice</p>
+  <p style="margin-top:0.3rem">Last updated: March 28, 2026</p>
+</footer>
+
+<script>
+// ═══════ TAB NAVIGATION ═══════
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ═══════ CHART DEFAULTS ═══════
+Chart.defaults.font.family="'Outfit',sans-serif";
+Chart.defaults.font.size=12;
+Chart.defaults.color='#3d3d5c';
+Chart.defaults.plugins.legend.labels.usePointStyle=true;
+Chart.defaults.plugins.legend.labels.padding=12;
+const gridOpts={grid:{color:'rgba(0,0,0,0.05)'},border:{color:'rgba(0,0,0,0.08)'}};
+
+// ═══════ FVC CHART ═══════
+new Chart(document.getElementById('fvcChart'),{
+  type:'bar',
+  data:{
+    labels:['Placebo','30mg QD','30mg BID','60mg QD'],
+    datasets:[{
+      label:'FVC Change (mL)',
+      data:[-62.3,21.8,54.2,98.4],
+      backgroundColor:['rgba(192,57,43,0.6)','rgba(212,160,23,0.6)','rgba(41,128,185,0.6)','rgba(39,174,96,0.7)'],
+      borderColor:['#c0392b','#d4a017','#2980b9','#27ae60'],
+      borderWidth:2,borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.parsed.y>0?`+${ctx.parsed.y} mL`:`${ctx.parsed.y} mL`}}},
+    scales:{
+      y:{...gridOpts,title:{display:true,text:'FVC Change from Baseline (mL)',font:{size:11}},
+        ticks:{callback:v=>v>0?`+${v}`:v}},
+      x:{...gridOpts}
+    }
+  }
+});
+
+// ═══════ DOSE-RESPONSE ═══════
+new Chart(document.getElementById('doseResponseChart'),{
+  type:'line',
+  data:{
+    labels:['Placebo (0mg)','30mg QD','30mg BID (~60mg/day)','60mg QD'],
+    datasets:[{
+      label:'FVC Change (mL)',
+      data:[-62.3,21.8,54.2,98.4],
+      borderColor:'#c0392b',backgroundColor:'rgba(192,57,43,0.1)',
+      fill:true,tension:0.3,pointRadius:6,pointBackgroundColor:['#c0392b','#d4a017','#2980b9','#27ae60'],
+      pointBorderColor:'white',pointBorderWidth:2
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false}},
+    scales:{
+      y:{...gridOpts,title:{display:true,text:'FVC Change (mL)',font:{size:11}},ticks:{callback:v=>v>0?`+${v}`:v}},
+      x:{...gridOpts}
+    }
+  }
+});
+
+// ═══════ TIMELINE COMPARISON ═══════
+new Chart(document.getElementById('timelineCompChart'),{
+  type:'bar',
+  data:{
+    labels:['Target ID','Hit-to-Lead','Lead Optimization','PCC Nomination','IND-Enabling','Phase I','Phase IIa','Phase III (est)'],
+    datasets:[
+      {label:'Traditional (~14 years total)',data:[24,18,24,6,12,18,24,36],backgroundColor:'rgba(110,110,138,0.4)',borderRadius:3},
+      {label:'Rentosertib (~8 years total)',data:[6,4,4,4,8,12,12,24],backgroundColor:'rgba(192,57,43,0.5)',borderRadius:3}
+    ]
+  },
+  options:{
+    indexAxis:'y',responsive:true,
+    plugins:{legend:{position:'bottom'}},
+    scales:{
+      x:{...gridOpts,stacked:true,title:{display:true,text:'Duration (months)',font:{size:11}}},
+      y:{...gridOpts,stacked:true}
+    }
+  }
+});
+
+// ═══════ EFFICACY COMPARISON ═══════
+new Chart(document.getElementById('efficacyCompChart'),{
+  type:'bar',
+  data:{
+    labels:['Pirfenidone','Nintedanib','Rentosertib 60mg'],
+    datasets:[{
+      label:'FVC Benefit over Placebo (mL, 12 weeks)',
+      data:[50,70,160.7],
+      backgroundColor:['rgba(142,68,173,0.5)','rgba(41,128,185,0.5)','rgba(39,174,96,0.7)'],
+      borderColor:['#8e44ad','#2980b9','#27ae60'],
+      borderWidth:2,borderRadius:4
+    }]
+  },
+  options:{
+    indexAxis:'y',responsive:true,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{...gridOpts,title:{display:true,text:'FVC Separation from Placebo (mL)',font:{size:11}}},
+      y:{...gridOpts}
+    }
+  }
+});
+
+// ═══════ TOLERABILITY ═══════
+new Chart(document.getElementById('tolerabilityChart'),{
+  type:'radar',
+  data:{
+    labels:['GI Events','Diarrhea','Nausea','Liver Impact','Discontinuation','Dosing Burden'],
+    datasets:[
+      {label:'Pirfenidone',data:[40,15,35,10,7,80],borderColor:'#8e44ad',backgroundColor:'rgba(142,68,173,0.1)',pointRadius:4},
+      {label:'Nintedanib',data:[62,62,25,15,8,40],borderColor:'#2980b9',backgroundColor:'rgba(41,128,185,0.1)',pointRadius:4},
+      {label:'Rentosertib',data:[15,5,8,2,0,10],borderColor:'#27ae60',backgroundColor:'rgba(39,174,96,0.1)',pointRadius:4}
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{position:'bottom'}},
+    scales:{r:{min:0,max:80,ticks:{stepSize:20,display:false},grid:{color:'rgba(0,0,0,0.06)'},pointLabels:{font:{size:10}}}}
+  }
+});
+
+// ═══════ MARKET CHART ═══════
+new Chart(document.getElementById('marketChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Nintedanib (Ofev)','Pirfenidone (Esbriet)','Emerging Therapies','Unmet Need'],
+    datasets:[{
+      data:[55,15,10,20],
+      backgroundColor:['rgba(41,128,185,0.7)','rgba(142,68,173,0.6)','rgba(39,174,96,0.5)','rgba(212,160,23,0.4)'],
+      borderWidth:2,borderColor:'white'
+    }]
+  },
+  options:{responsive:true,plugins:{legend:{position:'bottom'}}}
+});
+
+// ═══════ PIPELINE CHART ═══════
+new Chart(document.getElementById('pipelineChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Discovery','Preclinical','IND-Enabling','Phase I','Phase II','Phase III (planned)'],
+    datasets:[{
+      data:[15,12,5,4,3,1],
+      backgroundColor:['rgba(110,110,138,0.3)','rgba(110,110,138,0.5)','rgba(212,160,23,0.5)','rgba(41,128,185,0.5)','rgba(39,174,96,0.6)','rgba(192,57,43,0.7)'],
+      borderWidth:2,borderColor:'white'
+    }]
+  },
+  options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}
+});
+
+// ═══════ COST CHART ═══════
+new Chart(document.getElementById('costChart'),{
+  type:'bar',
+  data:{
+    labels:['Traditional Drug','AI-Assisted (Avg)','Rentosertib'],
+    datasets:[
+      {label:'Discovery Cost ($M)',data:[400,100,2.6],backgroundColor:['rgba(110,110,138,0.5)','rgba(41,128,185,0.5)','rgba(39,174,96,0.7)'],borderRadius:4},
+      {label:'Time to PCC (months)',data:[72,36,18],backgroundColor:['rgba(110,110,138,0.3)','rgba(41,128,185,0.3)','rgba(39,174,96,0.4)'],borderRadius:4}
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{position:'bottom'}},
+    scales:{y:{...gridOpts,title:{display:true,text:'Cost ($M) / Time (months)',font:{size:11}}},x:{...gridOpts}}
+  }
+});
+
+// ═══════ MARKET SIZE ═══════
+new Chart(document.getElementById('marketSizeChart'),{
+  type:'line',
+  data:{
+    labels:['2020','2022','2024','2026E','2028E','2030E'],
+    datasets:[
+      {label:'Global IPF Market',data:[4.2,5.1,6.0,7.2,8.8,10.5],borderColor:'#2980b9',backgroundColor:'rgba(41,128,185,0.1)',fill:true,tension:0.3,pointRadius:5},
+      {label:'Rentosertib Revenue (if approved)',data:[0,0,0,0,0.1,1.0],borderColor:'#c0392b',backgroundColor:'rgba(192,57,43,0.08)',fill:true,tension:0.3,pointRadius:5,borderDash:[6,3]}
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{position:'bottom'}},
+    scales:{y:{...gridOpts,title:{display:true,text:'Market Size ($B)',font:{size:11}}},x:{...gridOpts}}
+  }
+});
+
+// ═══════ SECTOR VALUATION ═══════
+new Chart(document.getElementById('sectorChart'),{
+  type:'bar',
+  data:{
+    labels:['Recursion','Schrödinger','Relay Tx','AbCellera','Generate:Bio','Insilico*'],
+    datasets:[{
+      label:'Market Cap / Valuation ($B)',
+      data:[8.2,4.5,3.8,2.1,2.2,3.5],
+      backgroundColor:['rgba(41,128,185,0.5)','rgba(142,68,173,0.5)','rgba(212,160,23,0.5)','rgba(39,174,96,0.5)','rgba(110,110,138,0.5)','rgba(192,57,43,0.7)'],
+      borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{legend:{display:false}},
+    scales:{y:{...gridOpts,title:{display:true,text:'Valuation ($B)',font:{size:11}}},x:{...gridOpts}}
+  }
+});
+
+// ═══════ ESTIMATOR ═══════
+const sliders={
+  age:document.getElementById('ageSlider'),
+  fvcBase:document.getElementById('fvcBaseSlider'),
+  dlco:document.getElementById('dlcoSlider'),
+  duration:document.getElementById('durationSlider'),
+  infl:document.getElementById('inflSlider'),
+  bg:document.getElementById('bgSlider'),
+  dose:document.getElementById('doseSlider')
+};
+const vals={
+  age:document.getElementById('ageVal'),
+  fvcBase:document.getElementById('fvcBaseVal'),
+  dlco:document.getElementById('dlcoVal'),
+  duration:document.getElementById('durationVal'),
+  infl:document.getElementById('inflVal'),
+  bg:document.getElementById('bgVal'),
+  dose:document.getElementById('doseVal')
+};
+
+const bgLabels=['None','Pirfenidone','Nintedanib'];
+const doseLabels=['30mg QD','30mg BID','60mg QD'];
+
+const presets={
+  typical:{age:65,fvcBase:70,dlco:55,duration:2,infl:5,bg:0,dose:2},
+  mild:{age:58,fvcBase:85,dlco:70,duration:1,infl:3,bg:0,dose:2},
+  advanced:{age:72,fvcBase:50,dlco:35,duration:5,infl:12,bg:1,dose:2},
+  elderly:{age:78,fvcBase:60,dlco:40,duration:4,infl:8,bg:0,dose:2},
+  optimal:{age:55,fvcBase:80,dlco:65,duration:1,infl:2,bg:0,dose:2}
+};
+
+let radarChart,trajChart;
+
+function initEstimator(){
+  radarChart=new Chart(document.getElementById('estimatorRadar'),{
+    type:'radar',
+    data:{
+      labels:['FVC Response','Safety','Tolerability','QoL Improvement','Combination Benefit','Long-term Outlook'],
+      datasets:[{
+        label:'Predicted Profile',data:[70,80,85,65,50,60],
+        borderColor:'#c0392b',backgroundColor:'rgba(192,57,43,0.15)',pointRadius:5,pointBackgroundColor:'#c0392b'
+      }]
+    },
+    options:{
+      responsive:true,plugins:{legend:{display:false}},
+      scales:{r:{min:0,max:100,ticks:{stepSize:25,display:false},grid:{color:'rgba(0,0,0,0.06)'},pointLabels:{font:{size:10}}}}
+    }
+  });
+  
+  trajChart=new Chart(document.getElementById('trajectoryChart'),{
+    type:'line',
+    data:{
+      labels:['Baseline','W4','W8','W12','W24','W36','W52'],
+      datasets:[
+        {label:'Rentosertib',data:[0,25,55,98,120,130,125],borderColor:'#27ae60',backgroundColor:'rgba(39,174,96,0.1)',fill:true,tension:0.3,pointRadius:4},
+        {label:'Placebo',data:[0,-15,-35,-62,-120,-170,-200],borderColor:'#c0392b',backgroundColor:'rgba(192,57,43,0.05)',fill:true,tension:0.3,pointRadius:4,borderDash:[6,3]},
+        {label:'Nintedanib',data:[0,-5,-15,-30,-60,-85,-110],borderColor:'#2980b9',backgroundColor:'rgba(41,128,185,0.05)',fill:true,tension:0.3,pointRadius:4,borderDash:[4,4]}
+      ]
+    },
+    options:{
+      responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:10}}}},
+      scales:{
+        y:{...gridOpts,title:{display:true,text:'FVC Change from Baseline (mL)',font:{size:10}},ticks:{callback:v=>v>0?`+${v}`:v}},
+        x:{...gridOpts}
+      }
+    }
+  });
+}
+
+function updateEstimator(){
+  const a=+sliders.age.value,fvc=+sliders.fvcBase.value,d=+sliders.dlco.value;
+  const dur=+sliders.duration.value,inf=+sliders.infl.value;
+  const bg=+sliders.bg.value,dose=+sliders.dose.value;
+  
+  vals.age.textContent=a;
+  vals.fvcBase.textContent=fvc+'%';
+  vals.dlco.textContent=d+'%';
+  vals.duration.textContent=dur;
+  vals.infl.textContent=inf;
+  vals.bg.textContent=bgLabels[bg];
+  vals.dose.textContent=doseLabels[dose];
+  
+  // Model scoring
+  const ageFactor=Math.max(0,100-Math.abs(a-62)*2)/100;
+  const fvcFactor=Math.min(1,(fvc-30)/60);
+  const dlcoFactor=Math.min(1,(d-20)/60);
+  const durFactor=Math.max(0,1-dur*0.08);
+  const inflFactor=Math.max(0.3,1-inf*0.04);
+  const doseFactor=[0.4,0.7,1.0][dose];
+  const bgBonus=bg>0?1.15:1.0;
+  
+  const baseResponse=[21.8,54.2,98.4][dose];
+  const modifier=ageFactor*0.2+fvcFactor*0.25+dlcoFactor*0.15+durFactor*0.15+inflFactor*0.15+0.1;
+  const predicted=Math.round(baseResponse*modifier*bgBonus);
+  
+  const fvcScore=Math.min(100,Math.max(0,predicted*0.6+30));
+  const safetyScore=Math.min(100,Math.max(20,85-inf*1.5-(a>70?10:0)));
+  const tolScore=Math.min(100,Math.max(30,92-inf-(dur>3?8:0)));
+  const qolScore=Math.min(100,Math.max(20,predicted*0.4+35));
+  const comboScore=bg>0?Math.min(90,60+fvcFactor*20):35;
+  const longTerm=Math.min(100,Math.max(20,fvcFactor*40+dlcoFactor*30+durFactor*20));
+  
+  if(radarChart){
+    radarChart.data.datasets[0].data=[fvcScore,safetyScore,tolScore,qolScore,comboScore,longTerm];
+    radarChart.update();
+  }
+  
+  // Update trajectory
+  const scale=predicted/98.4;
+  if(trajChart){
+    trajChart.data.datasets[0].data=[0,Math.round(25*scale),Math.round(55*scale),Math.round(98*scale),Math.round(120*scale),Math.round(130*scale),Math.round(125*scale)];
+    trajChart.update();
+  }
+  
+  // Text assessment
+  const overall=Math.round((fvcScore+safetyScore+tolScore+qolScore+longTerm)/5);
+  let assessment='';
+  if(overall>=70) assessment=`<span class="tag tag-green">Favorable responder profile</span> — This patient profile suggests above-average likelihood of meaningful FVC response with Rentosertib. Predicted FVC improvement: <strong>+${predicted} mL</strong> at 12 weeks.`;
+  else if(overall>=50) assessment=`<span class="tag tag-gold">Moderate responder profile</span> — Mixed prognostic factors. Some benefit expected but with higher variability. Predicted FVC improvement: <strong>+${predicted} mL</strong> at 12 weeks.`;
+  else assessment=`<span class="tag tag-red">Challenging responder profile</span> — Advanced disease and/or comorbidities may limit treatment benefit. Close monitoring recommended. Predicted FVC change: <strong>+${predicted} mL</strong> at 12 weeks.`;
+  
+  const risks=[];
+  if(a>75) risks.push('Advanced age may reduce response and increase AE risk');
+  if(fvc<50) risks.push('Low baseline FVC suggests advanced disease — limited room for improvement');
+  if(d<35) risks.push('Severely impaired DLCO — higher mortality risk regardless of treatment');
+  if(dur>4) risks.push('Long disease duration — established fibrosis is harder to modify');
+  if(inf>10) risks.push('High inflammatory burden — may need anti-inflammatory co-therapy');
+  
+  let riskText=risks.length?`<p style="margin-top:0.7rem"><strong>Risk factors:</strong></p><ul style="list-style:none;padding:0">${risks.map(r=>'<li>⚠️ '+r+'</li>').join('')}</ul>`:'';
+  
+  document.getElementById('estimatorText').innerHTML=`<p>${assessment}</p><p style="margin-top:0.5rem"><strong>Composite Score:</strong> ${overall}/100</p>${riskText}`;
+}
+
+Object.values(sliders).forEach(s=>s.addEventListener('input',updateEstimator));
+
+document.querySelectorAll('.preset-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const p=presets[btn.dataset.preset];
+    Object.keys(p).forEach(k=>{sliders[k].value=p[k]});
+    updateEstimator();
+  });
+});
+
+// Init on tab click
+const origTabClick=document.querySelector('[data-tab="estimator"]');
+if(origTabClick){
+  const obs=new MutationObserver(()=>{
+    if(document.getElementById('estimator').classList.contains('active')&&!radarChart){
+      initEstimator();updateEstimator();
+    }
+  });
+  obs.observe(document.getElementById('estimator'),{attributes:true,attributeFilter:['class']});
+}
+
+// Also init if estimator is active on load
+if(document.getElementById('estimator').classList.contains('active')){initEstimator();updateEstimator();}
+</script>
+</body>
+</html>
